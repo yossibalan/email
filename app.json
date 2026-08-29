@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "School Issue Reporter",
+    "slug": "school-issue-reporter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "school-issue-reporter",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.schoolissue.reporter"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.schoolissue.reporter"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
