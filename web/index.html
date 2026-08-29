@@ -112,17 +112,21 @@
 </head>
 <body>
   <div class="card">
-    <h1>Report a Classroom Issue</h1>
+    <h1>דיווח תקלות בית ספר יצחק נבון</h1>
     <p class="subtitle">Fill in the details below and click Send.</p>
 
-    <label for="subject">Subject</label>
-    <input id="subject" type="text" placeholder="e.g. Projector not working" />
+      <label for="reporter">שם המדווח</label>
+      <input id="reporter" type="text" placeholder="" />
 
-    <label for="className">Class / Room</label>
-    <input id="className" type="text" placeholder="e.g. Room 12 / Class 5B" />
+    <label for="subject">מהות התקלה</label>
+    <input id="subject" type="text" placeholder="" />
 
-    <label for="comment">Issue Description</label>
-    <textarea id="comment" placeholder="Describe the problem in detail..."></textarea>
+    <label for="className">כיתה/חדר</label>
+    <input id="className" type="text" placeholder="" />
+
+    <label for="comment">פירוט נוסף <span style="font-size:0.85em;opacity:0.6;">(אופציונלי)</span></label>
+    <textarea id="comment" placeholder=""></textarea>
+
 
     <button id="sendBtn" onclick="sendReport()">Send Report</button>
     <div id="message" class="message"></div>
@@ -137,13 +141,14 @@
       const subject   = document.getElementById('subject').value.trim();
       const className = document.getElementById('className').value.trim();
       const comment   = document.getElementById('comment').value.trim();
+      const reporter  = document.getElementById('reporter').value.trim();
       const btn       = document.getElementById('sendBtn');
 
       showMessage('', '');
 
       if (!subject)   { showMessage('Please enter a subject.', 'error'); return; }
       if (!className) { showMessage('Please enter the class.', 'error'); return; }
-      if (!comment)   { showMessage('Please describe the issue.', 'error'); return; }
+      if (!reporter)  { showMessage('Please enter your name.', 'error'); return; }
 
       btn.disabled = true;
       btn.textContent = 'Sending...';
@@ -153,9 +158,10 @@
           subject,
           class_name: className,
           comment,
+          reporter,
         });
 
-        fetch(`${SHEET_URL}?subject=${encodeURIComponent(subject)}&class_name=${encodeURIComponent(className)}&comment=${encodeURIComponent(comment)}`, {
+        fetch(`${SHEET_URL}?subject=${encodeURIComponent(subject)}&class_name=${encodeURIComponent(className)}&comment=${encodeURIComponent(comment)}&reporter=${encodeURIComponent(reporter)}`, {
           method: 'GET',
           mode: 'no-cors',
         });
@@ -164,6 +170,7 @@
         document.getElementById('subject').value   = '';
         document.getElementById('className').value = '';
         document.getElementById('comment').value   = '';
+        document.getElementById('reporter').value  = '';
       } catch (err) {
         showMessage('Failed to send: ' + (err.text || err.message || 'Unknown error'), 'error');
       } finally {
